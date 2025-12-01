@@ -1,0 +1,82 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family:Times New 'Times New Roman', Times, serif;
+    box-sizing: border-box;
+}
+
+nav{
+     background-color:rgba(124, 227, 234, 0.8);
+  padding: 7px;
+  margin-bottom:10px;
+  color:rgb(72, 70, 70);
+}
+
+h1{
+    text-align: center;
+}
+
+.editform{
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    width:380px;
+    height: 265px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    margin:0 auto;
+    padding: 20px;;
+    background-color: rgb(250, 254, 244);
+}
+
+h2{
+    text-align: center;
+    margin-top:8px;
+    margin-bottom: 10px;
+}
+
+label{
+    margin-bottom: 5px;
+    font-weight: bold;
+    align-items: end;
+}
+
+input{
+    margin-bottom: 5px;
+}
+
+.editdata{
+     display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.editdata label{
+    width: 50%;
+}
+
+.editdata input{
+    width: 45%;
+}
+
+button{
+    margin-top: 10px;
+    background-color:#0691f4;
+    padding: 3px;
+    font-family:'Times New Roman';
+    border-radius: 5px;
+    width:120px;
+    justify-self: center;
+}
+
+button:hover{
+    background-color: #5fb3ef;
+    font-weight: bold;
+}
+
+
+a{
+    text-decoration: none;
+    margin:5px;
+}

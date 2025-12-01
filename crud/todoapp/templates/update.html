@@ -1,0 +1,48 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Data</title>
+    <link rel="stylesheet" href="{% static 'css/edit.css'%}">
+</head>
+<body>
+    <nav>
+        <h1>Edit Your Data</h1>
+    </nav>
+
+    <div class="editform">
+        <form method="POST" action="{% url 'update' tasks.id%}">
+            {%csrf_token%}
+            <h2>Edit Data Form</h2>
+            <div class="editdata">
+                <label>Task Title:</label>
+                <input type="text" name="title" value="{{tasks.title}}" required><br>
+            </div>
+
+             <div class="editdata">
+                <label>Task Title:</label>
+                <input type="text" rows="5" cols="40" name="description" value="{{tasks.description}}" required><br>
+            </div>
+
+             <div class="editdata">
+                <label>Start Time:</label>
+                <input type="time" name="starttime" value="{{tasks.starttime}}" required><br>
+            </div>
+
+             <div class="editdata">
+                <label>Finish Time:</label>
+                <input type="time" name="finishtime" value="{{tasks.finishtime}}" required><br>
+            </div>
+
+             <div class="editdata">
+                <label>Date:</label>
+                <input type="date" name="date" value="{{tasks.date}}" required><br>
+            </div>
+            <button type="submit">Edit</button>
+        </form>
+        <a href="{% url 'home' %}">Back</a>
+    </div>
+</body>
+</html>

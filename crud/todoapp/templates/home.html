@@ -1,0 +1,120 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{%static 'css/style.css'%}">
+
+    <!--For toggle in table-->
+    <script>
+       function toggleStatus(checkbox){
+        let myStatus=checkbox.parentElement.querySelector(".notice");
+        myStatus.textContent=checkbox.checked ? "Complete":"Uncomplete";
+        updateCount();
+       }
+
+       function updateCount(){
+        let checks=document.querySelectorAll("table tr");
+        let finished=0;
+        let unfinished=0;
+
+        checks.forEach(c => {
+            let checked=c.querySelector("input[type='checkbox']");
+            if(c.checked) finished++;
+            else unfinished++;
+        });
+        document.getElementById('completecount').textContent=finished;
+        document.getElementById('uncompletecount').textContent=unfinished;
+       }
+        </script>
+
+</head>
+<body>
+    <!--For nav bar-->
+    <nav>    
+        <h1>To-Do App</h1>
+    </nav>
+
+    <!--For form-->
+    <div class="myform">
+    <form method="POST" action="{%url 'add'%}">
+        {%csrf_token%}
+        <h2>Add Your Task</h2>
+        <div class="mydata">
+        <label class="lbl">Task Title:</label>
+        <input type="text" name="title" class="inputbox" placeholder="Enter task" required><br>
+        </div>
+        <div class="mydata">
+        <label class="lbl">Task Description:</label>
+        <input type="text" rows="5" cols="40" name="description" class="inputbox" placeholer="Enter description" required><br>
+        </div>
+
+        <div class="mydata">
+        <label class="lbl">Start Time:</label>
+        <input type="time" name="starttime" class="inputbox" required><br>
+        </div>
+
+        <div class="mydata">
+        <label class="lbl">Finish Time:</label>
+        <input type="time" name="finishtime" class="inputbox" required><br>
+        </div>
+
+        <div class="mydata">
+        <label class="lbl">Date:</label>
+        <input type="date" name="date" class="inputbox" required><br>
+        </div>
+        <button type="submit" class="subbtn">Add Task</button>
+    </form>
+    </div>
+
+    <hr><br>
+
+    <!--For table -->
+    <div class="mytab">
+    <h1 class="listhead">Your Task List</h1>
+    <div class="search-box">
+    <input type="search" class="search">
+    <button class="searchbtn">🔍</button>
+    </div>
+   <table border="1px solid gray">
+    <tr>
+        <th>SN</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Start Time</th>
+        <th>Finish Time</th>
+        <th>Complete</th>
+        <th>Date</th>
+        <th>Opearation</th>
+    </tr>
+    {% for t in tasks %}
+    <tr>
+        <td>{{t.id}}</td>
+        <td>{{t.title}}</td>
+        <td>{{t.description}}</td>
+        <td>{{t.starttime}}</td>
+        <td>{{t.finishtime}}</td>
+        <td><input type="checkbox" class="status" onclick="toggleStatus(this)"><span class="notice">Uncomplete</span></td>
+        <td>{{t.date}}</td>
+        <td><a href="{% url 'update' t.id %}">✏️Edit</a>
+        <a href="{% url 'delete' t.id %}">🗑️Delete</a>
+        </td>
+    </tr>
+    {%endfor%}
+</table>
+</div>
+
+
+<!--For footer-->
+<footer>
+    <div class="counter">
+         Complete:<span id="completecount">0</span> /
+    Uncomplete:<span id="uncompletecount">0</span>
+    </div>
+   
+</footer>
+
+</body>
+</html>
